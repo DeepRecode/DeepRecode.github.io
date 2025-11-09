@@ -13,16 +13,24 @@
     header h1 { margin: 0 0 0.25rem; font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
     header p { margin: 0; color: #444; }
     nav { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; padding: .75rem 1rem 1.25rem; background: #f6f7f9; }
-    nav a { text-decoration: none; padding: .5rem .8rem; border: 1px solid #d7dbe0; border-radius: 999px; font-size: .95rem; color: #0a0a0a; }
-    nav a:hover { background: #e9eef4; }
+    nav a, nav button.btn { text-decoration: none; padding: .5rem .8rem; border: 1px solid #d7dbe0; border-radius: 999px; font-size: .95rem; color: #0a0a0a; background: none; cursor: pointer; }
+    nav a:hover, nav button.btn:hover { background: #e9eef4; }
     main { max-width: var(--max); margin: 2rem auto; padding: 0 1rem; }
     section { margin: 2rem 0; padding: 1rem; border: 1px solid #eceff3; border-radius: 14px; }
     h2 { margin-top: 0; font-size: 1.4rem; }
     ul { padding-left: 1.2rem; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
     .card { border: 1px solid #eceff3; border-radius: 12px; padding: 1rem; }
-    .btn { display: inline-block; margin-top: .5rem; padding: .6rem .9rem; border-radius: 10px; border: 1px solid #d7dbe0; text-decoration: none; }
+    .btn { display: inline-block; margin-top: .5rem; padding: .6rem .9rem; border-radius: 10px; border: 1px solid #d7dbe0; text-decoration: none; cursor: pointer; }
     footer { text-align: center; padding: 2rem 1rem; color: #666; border-top: 1px solid #eceff3; }
+
+    /* --- Dark mode --- */
+    .dark body { background:#0b0d10; color:#e7e9ee; }
+    .dark header, .dark nav { background:#12161b; border-color:#1d232c; }
+    .dark section, .dark .card, .dark footer { border-color:#1d232c; }
+    .dark a { color:#cbd5ff; }
+    .dark nav a, .dark nav button.btn { border-color:#2a3240; color:#e7e9ee; }
+    .dark nav a:hover, .dark nav button.btn:hover { background:#1a2030; }
   </style>
 </head>
 <body>
@@ -35,12 +43,14 @@
     <a href="#articles">Articles</a>
     <a href="#links">Links</a>
     <a href="#contact">Contact</a>
+    <button id="theme" class="btn" title="Toggle dark mode">🌓 Dark</button>
   </nav>
 
   <main>
     <section id="about">
       <h2>About</h2>
       <p>This is a neutral starter site. Pure HTML + CSS, no frameworks, fast to load, and easy to extend with JavaScript or AI APIs later.</p>
+      <button id="ai-demo" class="btn">AI demo</button>
     </section>
 
     <section id="articles">
@@ -87,7 +97,23 @@
   </footer>
 
   <script>
+    // Year update
     document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Dark mode toggle
+    const root = document.documentElement;
+    const THEME_KEY = 'site_theme';
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark') root.classList.add('dark');
+    document.getElementById('theme').onclick = () => {
+      root.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, root.classList.contains('dark') ? 'dark' : 'light');
+    };
+
+    // AI demo button placeholder
+    document.getElementById('ai-demo').onclick = async () => {
+      alert("This is where we'll call an AI API.\nNext step: wire a fetch() to your backend or a hosted endpoint.");
+    };
   </script>
 </body>
 </html>
